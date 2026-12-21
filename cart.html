@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <title>VERSE — Shopping Bag</title>
+    <!-- Browser Tab Logo -->
+    <link rel="icon" type="image/png" href="assets/verse-logo.png">
+    <link rel="apple-touch-icon" href="assets/verse-logo.png">
+
+    <link rel="stylesheet" href="cart.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="site-header">
+    <a href="index.html" class="logo">VERSE</a>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="index.html#shop">SHOP</a>
+        <a href="cart.html" class="active">
+            BAG (<span id="bagCount">0</span>)
+        </a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <p class="eyebrow">YOUR SELECTION</p>
+        <h1>SHOPPING BAG</h1>
+        <p><span id="itemsCount">0</span> ITEMS IN YOUR BAG</p>
+    </div>
+
+    <div class="cart-layout">
+
+        <section class="cart-products">
+            <div id="cartItems"></div>
+
+            <div id="emptyCart" class="empty-cart" style="display:none;">
+                <h2>YOUR BAG IS EMPTY</h2>
+                <p>Discover your next favorite piece.</p>
+                <a href="index.html#shop" class="primary-btn">
+                    CONTINUE SHOPPING
+                </a>
+            </div>
+        </section>
+
+        <aside class="checkout-area">
+
+            <section class="checkout-card customer-section">
+                <h2>YOUR DETAILS</h2>
+
+                <form id="checkoutForm">
+
+                    <label for="customerName">Full Name</label>
+                    <input type="text" id="customerName" required>
+
+                    <label for="customerPhone">Phone Number</label>
+                    <input type="tel" id="customerPhone" required>
+
+                    <label for="customerWhatsapp">WhatsApp Number</label>
+                    <input type="tel" id="customerWhatsapp">
+
+                    <label for="governorate">Governorate</label>
+                    <select id="governorate" required>
+                        <option value="">Select Governorate</option>
+                        <option>Alexandria</option>
+                        <option>Cairo</option>
+                        <option>Giza</option>
+                        <option>Beheira</option>
+                        <option>Matrouh</option>
+                        <option>Other</option>
+                    </select>
+
+                    <label for="customerAddress">Full Address</label>
+                    <textarea id="customerAddress" rows="3" required></textarea>
+
+                    <label for="orderNotes">Order Notes (Optional)</label>
+                    <textarea id="orderNotes" rows="2"></textarea>
+
+                </form>
+            </section>
+
+            <section class="checkout-card payment-section">
+
+                <h2>PAYMENT METHOD</h2>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="Cash on Delivery" checked>
+                    <span>Cash on Delivery</span>
+                </label>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="InstaPay">
+                    <span>InstaPay</span>
+                </label>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="Vodafone Cash">
+                    <span>Vodafone Cash</span>
+                </label>
+
+            </section>
+
+            <section class="checkout-card order-sidebar">
+
+                <h2>ORDER SUMMARY</h2>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="subtotal">0 EGP</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Discount</span>
+                    <strong id="discount">0 EGP</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <strong id="shipping">CALCULATED LATER</strong>
+                </div>
+
+                <div class="coupon-box">
+                    <input type="text" id="couponCode" placeholder="Coupon code">
+                    <button type="button" id="applyCoupon">APPLY</button>
+                </div>
+
+                <p id="couponMessage"></p>
+
+                <div class="summary-total">
+                    <span>TOTAL</span>
+                    <strong id="total">0 EGP</strong>
+                </div>
+
+                <button type="button" id="placeOrder" class="primary-btn full-btn">
+                    PLACE ORDER
+                </button>
+
+                <p class="secure-note">
+                    THANK YOU FOR CHOOSING VERSE.
+                </p>
+
+            </section>
+
+        </aside>
+
+    </div>
+</main>
+
+<footer>
+    <p>© <span id="year"></span> VERSE. ANY ONE CAN BE A HERO.</p>
+</footer>
+
+
+<!-- SUCCESS POPUP -->
+
+<div class="success-overlay" id="successPopup">
+
+    <div class="success-box">
+
+        <div class="success-icon">✓</div>
+
+        <p class="success-label">VERSE ORDER CONFIRMED</p>
+
+        <h2>SUCCESSFULLY<br>CHECKED OUT!</h2>
+
+        <p>Your order has been placed successfully.</p>
+
+        <div class="success-order">
+            <span>ORDER NUMBER</span>
+            <strong id="successOrderNumber">-</strong>
+        </div>
+
+        <div class="success-order">
+            <span>ORDER TOTAL</span>
+            <strong id="successOrderTotal">0 EGP</strong>
+        </div>
+
+        <a
+            href="#"
+            id="trackOrderButton"
+            class="primary-btn full-btn"
+            style="display:none;"
+        >
+            TRACK YOUR ORDER
+        </a>
+
+        <a href="index.html" class="primary-btn full-btn">
+            CONTINUE SHOPPING
+        </a>
+
+        <button type="button" id="closeSuccess" class="close-success">
+            CLOSE
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- Supabase Library -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- VERSE Database -->
+
+<script src="supabase.js"></script>
+
+<!-- Cart Logic -->
+
+<script src="cart.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,713 @@
+/* =====================================
+   VERSE — ORDER TRACKING
+   BLACK & WHITE EDITION
+===================================== */
+
+:root {
+    --black: #080808;
+    --ink: #111111;
+    --paper: #f4f3f0;
+    --white: #ffffff;
+    --red: #ffffff;
+    --red-light: #ffffff;
+    --muted: #888888;
+    --line: rgba(255,255,255,.12);
+
+    --heading: 'Oswald', sans-serif;
+    --body: 'DM Sans', sans-serif;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--body);
+    min-height: 100vh;
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.site-header {
+    width: 100%;
+    min-height: 85px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-family: var(--heading);
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.site-header nav {
+    display: flex;
+    gap: 35px;
+}
+
+.site-header nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: .3s;
+}
+
+.site-header nav a:hover {
+    color: white;
+}
+
+
+/* =====================================
+   MAIN
+===================================== */
+
+.tracking-container {
+    width: min(900px, 90%);
+    margin: auto;
+    padding: 85px 0 100px;
+}
+
+.tracking-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.eyebrow {
+    color: #aaa;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.tracking-heading h1 {
+    font-family: var(--heading);
+    font-size: clamp(38px, 7vw, 65px);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.tracking-heading h1 span {
+    color: #999;
+}
+
+.heading-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+
+/* =====================================
+   COMMON BUTTON
+===================================== */
+
+.primary-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 30px;
+    background: white;
+    color: #080808;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    border: 1px solid white;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    background: transparent;
+    color: white;
+    border-color: white;
+}
+
+
+/* =====================================
+   LOADING / ERROR
+===================================== */
+
+.state-card {
+    background: var(--ink);
+    border: 1px solid var(--line);
+    padding: 65px 25px;
+    text-align: center;
+}
+
+.state-card h2,
+.cancelled-card h2 {
+    font-family: var(--heading);
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin: 15px 0;
+}
+
+.state-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.loader {
+    width: 38px;
+    height: 38px;
+    margin: 0 auto 25px;
+    border: 3px solid rgba(255,255,255,.1);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.state-icon {
+    width: 55px;
+    height: 55px;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.error-icon {
+    background: rgba(255,255,255,.1);
+    color: white;
+}
+
+
+/* =====================================
+   CANCELLED
+===================================== */
+
+.cancelled-card {
+    background: var(--ink);
+    border: 1px solid rgba(255,255,255,.2);
+    padding: 65px 25px;
+    text-align: center;
+    animation: fadeUp .5s ease;
+}
+
+.cancelled-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 25px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,.1);
+    color: white;
+    font-size: 42px;
+}
+
+.cancelled-card h2 span {
+    color: #999;
+}
+
+.cancelled-card > p:not(.eyebrow) {
+    max-width: 470px;
+    margin: 15px auto 25px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.cancelled-number {
+    margin-bottom: 30px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.cancelled-number strong {
+    color: white;
+    margin-left: 8px;
+}
+
+
+/* =====================================
+   ORDER OVERVIEW
+===================================== */
+
+.order-overview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--ink);
+    padding: 27px 30px;
+    border: 1px solid var(--line);
+    margin-bottom: 22px;
+}
+
+.info-label {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.order-overview h2 {
+    font-family: var(--heading);
+    font-size: 24px;
+    letter-spacing: 1px;
+}
+
+.status-badge {
+    padding: 10px 17px;
+    border: 1px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.07);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+/* =====================================
+   PROGRESS CARD
+===================================== */
+
+.progress-card {
+    background: var(--ink);
+    border: 1px solid var(--line);
+    padding: 35px 30px;
+    margin-bottom: 22px;
+}
+
+.progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.progress-header h2 {
+    font-family: var(--heading);
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+#progressPercentage {
+    color: white;
+    font-family: var(--heading);
+    font-size: 28px;
+}
+
+.progress-track {
+    position: relative;
+    margin: 65px 10px 35px;
+}
+
+.progress-line,
+.progress-fill {
+    position: absolute;
+    top: 13px;
+    left: 0;
+    height: 3px;
+    border-radius: 10px;
+}
+
+.progress-line {
+    width: 100%;
+    background: rgba(255,255,255,.12);
+}
+
+.progress-fill {
+    width: 0%;
+    background: white;
+    box-shadow: 0 0 12px rgba(255,255,255,.25);
+    transition: width 1s ease;
+}
+
+.progress-steps {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+}
+
+.progress-step {
+    width: 25%;
+    text-align: center;
+    position: relative;
+}
+
+.step-dot {
+    width: 29px;
+    height: 29px;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+    border: 2px solid #454545;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #777;
+    font-size: 10px;
+    font-weight: 700;
+    position: relative;
+    z-index: 2;
+    transition: .4s;
+}
+
+.step-dot span {
+    display: none;
+}
+
+.progress-step p {
+    margin-top: 14px;
+    color: #777;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    white-space: nowrap;
+    transition: .3s;
+}
+
+.progress-step.completed .step-dot,
+.progress-step.active .step-dot {
+    background: white;
+    border-color: white;
+    color: black;
+    box-shadow: 0 0 15px rgba(255,255,255,.2);
+}
+
+.progress-step.completed .step-dot span {
+    display: block;
+}
+
+.progress-step.completed .step-dot {
+    font-size: 0;
+}
+
+.progress-step.active p,
+.progress-step.completed p {
+    color: white;
+}
+
+.progress-message {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   PRODUCTS
+===================================== */
+
+.products-card {
+    background: var(--ink);
+    border: 1px solid var(--line);
+    padding: 30px;
+    margin-bottom: 22px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-heading h2 {
+    font-family: var(--heading);
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.section-heading > span {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.products-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.tracking-product {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.tracking-product:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.product-image {
+    width: 95px;
+    height: 110px;
+    flex-shrink: 0;
+    background: #1b1b1b;
+    object-fit: contain;
+}
+
+.product-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.product-info h3 {
+    font-family: var(--heading);
+    font-size: 19px;
+    letter-spacing: .5px;
+    margin-bottom: 9px;
+}
+
+.product-info p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.product-price {
+    color: white !important;
+    font-weight: 700;
+    margin-top: 7px;
+}
+
+
+/* =====================================
+   TOTAL
+===================================== */
+
+.total-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 30px;
+    background: #171717;
+    border: 1px solid rgba(255,255,255,.15);
+}
+
+.total-card h2 {
+    font-family: var(--heading);
+    font-size: 32px;
+}
+
+.total-note {
+    color: #a7a7a7;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-align: right;
+}
+
+
+/* =====================================
+   FOOTER MESSAGE
+===================================== */
+
+.tracking-footer-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.tracking-footer-message p {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 10px rgba(255,255,255,.5);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .35;
+    }
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    padding: 25px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+}
+
+footer p {
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#trackingContent {
+    animation: fadeUp .5s ease;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        min-height: 70px;
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 28px;
+    }
+
+    .site-header nav {
+        gap: 17px;
+    }
+
+    .site-header nav a {
+        font-size: 9px;
+    }
+
+    .tracking-container {
+        padding: 60px 0 70px;
+    }
+
+    .tracking-heading {
+        margin-bottom: 45px;
+    }
+
+    .order-overview {
+        padding: 22px 17px;
+    }
+
+    .order-overview h2 {
+        font-size: 19px;
+    }
+
+    .status-badge {
+        padding: 9px 10px;
+        font-size: 8px;
+    }
+
+    .progress-card,
+    .products-card {
+        padding: 23px 17px;
+    }
+
+    .progress-header h2 {
+        font-size: 20px;
+    }
+
+    .progress-track {
+        margin: 55px 0 30px;
+    }
+
+    .progress-step p {
+        font-size: 7px;
+        letter-spacing: 0;
+    }
+
+    .step-dot {
+        width: 25px;
+        height: 25px;
+    }
+
+    .progress-line,
+    .progress-fill {
+        top: 11px;
+    }
+
+    .tracking-product {
+        gap: 14px;
+    }
+
+    .product-image {
+        width: 75px;
+        height: 95px;
+    }
+
+    .product-info h3 {
+        font-size: 16px;
+    }
+
+    .product-info p {
+        font-size: 10px;
+    }
+
+    .total-card {
+        padding: 23px 18px;
+    }
+
+    .total-card h2 {
+        font-size: 25px;
+    }
+
+    .total-note {
+        font-size: 7px;
+    }
+
+}
+
+
+/* HEADER LOGO IMAGE */
+.site-header .logo img {
+    height: 45px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+}

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="VERSE — anyone can be a hero. Discover premium streetwear essentials.">
+    <meta name="theme-color" content="#080808">
+
+    <title>VERSE — Wear Your Universe</title>
+
+    <link rel="icon" type="image/png" href="assets/verse-logo.png">
+    <link rel="apple-touch-icon" href="assets/verse-logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body,
+        button,
+        input,
+        select,
+        textarea,
+        h1,
+        h2,
+        h3,
+        h4,
+        .main-nav,
+        .bag-link,
+        .button,
+        .eyebrow,
+        .text-link,
+        .footer-column,
+        .footer-bottom,
+        .social-link,
+        .hero-bottom,
+        .manifesto-side,
+        .quick-view,
+        .product-index {
+            font-family: 'Oxanium', sans-serif;
+        }
+
+        .product-meta {
+            align-items: flex-start;
+        }
+
+        .product-meta h3 {
+            font-family: 'Oxanium', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        .product-meta p {
+            font-family: 'Oxanium', sans-serif;
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        .product-pricing {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .old-price {
+            font-family: 'Oxanium', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: #555555;
+            text-decoration: line-through;
+            text-decoration-color: #a00000;
+            text-decoration-thickness: 2px;
+            opacity: 1;
+            letter-spacing: 0.2px;
+        }
+
+        .product-pricing .price {
+            font-family: 'Oxanium', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+            color: #080808;
+            letter-spacing: 0;
+        }
+
+        .discount-amount {
+            font-family: 'Oxanium', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            color: #b00000;
+            letter-spacing: 0.3px;
+        }
+
+        .stock-status {
+            display: inline-block;
+            margin-top: 9px;
+            font-family: 'Oxanium', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            color: #21864b;
+        }
+
+        @media (max-width: 768px) {
+
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px 12px;
+            }
+
+            .product-image {
+                aspect-ratio: 4 / 5;
+            }
+
+            .product-meta {
+                gap: 8px;
+            }
+
+            .product-meta h3 {
+                font-size: 11px;
+                line-height: 1.6;
+            }
+
+            .product-meta p {
+                font-size: 10px;
+            }
+
+            .product-pricing .price {
+                font-size: 19px;
+            }
+
+            .old-price {
+                font-size: 12px;
+            }
+
+            .discount-amount {
+                font-size: 9px;
+            }
+
+            .stock-status {
+                font-size: 9px;
+            }
+        }
+
+        @media (max-width: 380px) {
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-pricing .price {
+                font-size: 22px;
+            }
+
+            .old-price {
+                font-size: 13px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <a class="brand" href="#home" aria-label="VERSE home">
+            <img src="assets/verse-logo.png" alt="VERSE">
+        </a>
+
+        <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="main-nav">
+            <a class="active" href="#home">HOME</a>
+            <a href="#shop">SHOP</a>
+            <a href="#story">WHY US</a>
+            <a href="#footer">CONTACT</a>
+        </nav>
+
+        <a class="bag-link" href="cart.html">
+            BAG <span id="bagCount">— 0</span>
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-grain"></div>
+
+            <div class="hero-copy reveal">
+
+                <p class="eyebrow"></p>
+
+                <h1>
+                    <br>
+                    <em></em>
+                </h1>
+
+                <p class="hero-sub">
+                    <br>
+                </p>
+
+                <a class="button button-light" href="#shop">
+                    EXPLORE THE COLLECTION
+                    <span>↗</span>
+                </a>
+
+            </div>
+
+            <div class="hero-mark">
+                V<span>.</span>
+            </div>
+
+            <div class="hero-bottom">
+                <span>VERSE</span>
+                <span></span>
+                <span>SCROLL TO EXPLORE ↓</span>
+            </div>
+
+        </section>
+
+
+        <!-- SHOP SECTION -->
+        <section class="shop-section section-wrap" id="shop">
+
+            <div class="section-heading reveal">
+
+                <div>
+                    <p class="eyebrow">FOR YOU / 001</p>
+                    <h2>THE <em>COLLECTION</em></h2>
+                </div>
+
+                <p class="section-note">
+                    Pieces with purpose.
+                    <br>
+                    Designed to be different.
+                </p>
+
+            </div>
+
+
+            <!-- PRODUCT GRID -->
+            <div class="product-grid">
+
+
+                <!-- PRODUCT 01 -->
+<article class="product-card reveal">
+
+    <a class="product-image" href="product.html?id=1">
+
+        <span class="product-index">01</span>
+
+        <img src="assets/p1.jpg" alt="VERSE Edition">
+
+        <span class="quick-view">VIEW ITEM ↗</span>
+
+    </a>
+
+    <div class="product-meta">
+
+        <div>
+            <h3>VERSE EDITION</h3>
+            <p>Premium cotton fleece</p>
+            <span class="stock-status">● IN STOCK</span>
+        </div>
+
+        <div class="product-pricing">
+
+            <span class="old-price">EGP 1100</span>
+
+            <span class="price">EGP 749</span>
+
+            <span class="discount-amount">SAVE EGP 350</span>
+
+        </div>
+
+    </div>
+
+</article>
+
+
+               <!-- PRODUCT 02 - FEATURED SALE -->
+<article class="product-card reveal featured-product">
+
+    <a class="product-image tone-2 featured-image" href="product.html?id=2">
+
+        <span class="product-index">02</span>
+
+        <span class="featured-label">BEST DEAL</span>
+
+        <img src="assets/p2.jpg" alt="D.DOOM Edition">
+
+        <span class="quick-view">VIEW ITEM ↗</span>
+
+    </a>
+
+    <div class="product-meta">
+
+        <div>
+            <h3>D.DOOM EDITION</h3>
+            <p>Premium cotton fleece</p>
+            <span class="stock-status">● IN STOCK</span>
+        </div>
+
+        <div class="product-pricing">
+
+            <span class="old-price">EGP 1100</span>
+
+            <span class="price">EGP 799</span>
+
+            <span class="discount-amount">SAVE EGP 300</span>
+
+        </div>
+
+    </div>
+
+</article>
+
+
+                <!-- PRODUCT 03 -->
+                <article class="product-card reveal">
+
+                    <a class="product-image tone-3" href="product.html?id=3">
+
+                        <span class="product-index">03</span>
+
+                        <img src="assets/p3.jpg" alt="The Punisher">
+
+                        <span class="quick-view">VIEW ITEM ↗</span>
+
+                    </a>
+
+                    <div class="product-meta">
+
+                        <div>
+                            <h3>THE PUNISHER</h3>
+                            <p>Premium cotton fleece</p>
+                            <span class="stock-status">● IN STOCK</span>
+                        </div>
+
+                        <div class="product-pricing">
+                            <span class="old-price">EGP 1100</span>
+                            <span class="price">EGP 799</span>
+                            <span class="discount-amount">SAVE EGP 300</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                
+
+            </div>
+
+
+            <div class="center-action">
+
+                <a class="button button-dark" href="#shop">
+                    VIEW ALL ITEMS
+                    <span>↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- OUR STORY -->
+        <section class="manifesto" id="story">
+
+            <div class="manifesto-inner reveal">
+
+                <p class="eyebrow">WHAT SETS US APART</p>
+
+                <h1>
+                    FAST DELIVERY
+                    <br>
+                    CASHBACK REWARDS
+                    <br>
+                    EXCLUSIVE OFFERS
+                    <br>
+                    EASY RETURNS
+                </h1>
+
+                <p>
+                    VERSE is your ultimate destination for the best style possible.
+
+                    STAY STRONG. STAY WITH VERSE.
+                </p>
+
+                <a href="#footer" class="text-link">
+                    GET TO KNOW US
+                    <span>↗</span>
+                </a>
+
+            </div>
+
+            <div class="manifesto-side">
+                NO LIMITS — JUST POSSIBILITIES
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer" id="footer">
+
+        <div class="footer-backdrop"></div>
+
+        <div class="footer-top">
+
+            <div class="footer-brand-block">
+
+                <img src="assets/verse-logo.png" alt="VERSE logo">
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>EXPLORE</h4>
+
+                <a href="#home">Home</a>
+                <a href="#shop">Shop all</a>
+                <a href="#story">Our story</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>HELP</h4>
+
+                <a href="#footer">Contact us</a>
+                <a href="#footer">Shipping &amp; delivery</a>
+                <a href="#footer">Returns &amp; exchanges</a>
+                <a href="#footer">FAQs</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>STAY IN THE VERSE</h4>
+
+                <p>
+                    New drops, updates and stories.
+                    <br>
+                    Follow our journey.
+                </p>
+
+                <a class="footer-cta" href="mailto:hello@versewear.com">
+                    GET IN TOUCH ↗
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- SOCIAL MEDIA -->
+        <div class="footer-social">
+
+            <span class="social-heading">FOLLOW THE MOVEMENT</span>
+
+            <div class="social-links">
+
+                <!-- INSTAGRAM -->
+                <a class="social-link instagram"
+                    href="https://www.instagram.com/verse.store99/"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Instagram">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <circle class="solid-dot" cx="18" cy="6" r="1"></circle>
+                    </svg>
+
+                    <span>INSTAGRAM ↗</span>
+
+                </a>
+
+
+                <!-- FACEBOOK -->
+                <a class="social-link facebook"
+                    href="https://www.facebook.com/profile.php?id=61597465566018"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Facebook">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.4C17.2 1.2 16.1 1 14.7 1 11.5 1 9.5 3 9.5 6.7V9H6v4h3.5v8z"></path>
+                    </svg>
+
+                    <span>FACEBOOK ↗</span>
+
+                </a>
+
+
+                <!-- TIKTOK -->
+                <a class="social-link tiktok"
+                    href="https://www.tiktok.com/@verse.brand1?is_from_webapp=1&sender_device=pc"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="TikTok">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15 2h3c.2 2.2 1.4 3.8 4 4v3.2a9 9 0 0 1-4-1.3v7.2c0 4-2.8 6.8-6.8 6.8A6.2 6.2 0 0 1 5 15.7c0-3.8 3-6.6 7-6.4v3.4c-2-.3-3.5.8-3.5 2.8a2.8 2.8 0 0 0 5.5.5z"></path>
+                    </svg>
+
+                    <span>TIKTOK ↗</span>
+
+                </a>
+
+
+                <!-- WHATSAPP -->
+                <a class="social-link whatsapp"
+                    href="https://wa.me/201026497424"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9 9 0 0 1-4.6-1.3l-.3-.2-3.5.9.9-3.4-.2-.4A9 9 0 1 1 12 21Zm5-6.7c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7 0a7.5 7.5 0 0 1-2.2-1.4 8 8 0 0 1-1.5-1.9c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11 11 0 0 0 4.3 3.8c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.7-.7 1.9-1.4s.2-1.3.2-1.4-.2-.2-.5-.4Z"></path>
+                    </svg>
+
+                    <span>WHATSAPP ↗</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER BOTTOM -->
+        <div class="footer-bottom">
+
+            <span>© 2026 VERSE. ALL RIGHTS RESERVED.</span>
+
+            <span>MADE WITH PURPOSE IN ALEXANDRIA, EGYPT.</span>
+
+            <a href="#home">BACK TO TOP ↑</a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- VERSE FEATURED PRODUCT POPUP -->
+    <div class="sale-overlay" id="salePopup">
+
+        <div class="sale-modal featured-sale-modal">
+
+            <button class="sale-close" id="closeSale" aria-label="Close">
+                &times;
+            </button>
+
+            <div class="popup-product-image">
+
+                <span class="popup-sale-tag">SAVE EGP 300</span>
+
+                <img src="assets/p2-2.jpg" alt="VERSE Edition">
+
+            </div>
+
+            <div class="popup-product-info">
+
+                <p class="popup-eyebrow">DOOM / SPECIAL OFFER</p>
+
+                <h2>DOOM EDITION</h2>
+
+                <p class="popup-description">
+                    Premium cotton fleece.
+                    Designed to be different.
+                </p>
+
+                <div class="popup-pricing">
+
+                    <span class="popup-old-price">EGP 1100</span>
+
+                    <span class="popup-current-price">EGP 799</span>
+
+                </div>
+
+                <a href="product.html?id=1" class="sale-buy-button">
+                    SHOP NOW ↗
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

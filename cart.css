@@ -1,0 +1,462 @@
+:root {
+    --black: #080808;
+    --white: #ffffff;
+    --gray: #777;
+    --light: #f5f5f5;
+    --border: #e5e5e5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--white);
+    color: var(--black);
+    font-family: "DM Sans", sans-serif;
+}
+
+.site-header {
+    height: 75px;
+    padding: 0 7%;
+    background: #080808;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: "Oswald", sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: white;
+    text-decoration: none;
+}
+
+.site-header nav {
+    display: flex;
+    gap: 28px;
+}
+
+.site-header nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.site-header nav a:hover,
+.site-header nav a.active {
+    color: white;
+}
+
+.container {
+    max-width: 1250px;
+    width: 90%;
+    margin: auto;
+    padding: 65px 0 100px;
+}
+
+.page-heading {
+    margin-bottom: 45px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #888;
+}
+
+.page-heading h1 {
+    font-family: "Oswald", sans-serif;
+    font-size: clamp(35px, 6vw, 55px);
+    margin: 8px 0;
+}
+
+.page-heading > p:last-child {
+    color: #777;
+    font-size: 12px;
+}
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr;
+    gap: 45px;
+    align-items: start;
+}
+
+#cartItems {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 125px 1fr;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.cart-item img {
+    width: 125px;
+    height: 145px;
+    object-fit: cover;
+    background: var(--light);
+}
+
+.cart-item-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.cart-item h3 {
+    font-family: "Oswald", sans-serif;
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.cart-item p {
+    color: #777;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.cart-item-price {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.cart-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border);
+}
+
+.quantity-control button {
+    background: white;
+    border: none;
+    padding: 7px 12px;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.quantity-control span {
+    min-width: 25px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: #999;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.checkout-area {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.checkout-card {
+    border: 1px solid var(--border);
+    padding: 25px;
+    background: white;
+}
+
+.checkout-card h2 {
+    font-family: "Oswald", sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.checkout-card label:not(.payment-option) {
+    display: block;
+    font-size: 12px;
+    margin: 15px 0 7px;
+    color: #555;
+}
+
+.checkout-card input:not([type="radio"]),
+.checkout-card select,
+.checkout-card textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    background: white;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.checkout-card input:focus,
+.checkout-card select:focus,
+.checkout-card textarea:focus {
+    border-color: black;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.payment-option input {
+    accent-color: black;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+    font-size: 13px;
+}
+
+.summary-row span {
+    color: #777;
+}
+
+.coupon-box {
+    display: flex;
+    gap: 8px;
+    margin: 22px 0 8px;
+}
+
+.coupon-box input {
+    min-width: 0;
+    flex: 1;
+    padding: 12px;
+    border: 1px solid var(--border);
+}
+
+.coupon-box button {
+    background: black;
+    color: white;
+    border: none;
+    padding: 0 17px;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+#couponMessage {
+    font-size: 12px;
+    min-height: 18px;
+    color: #278348;
+}
+
+.summary-total {
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-family: "Oswald", sans-serif;
+    font-size: 22px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: black;
+    color: white;
+    border: 1px solid black;
+    padding: 15px 22px;
+    text-align: center;
+    text-decoration: none;
+    font-family: "Oswald", sans-serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.primary-btn:hover {
+    background: white;
+    color: black;
+}
+
+.full-btn {
+    width: 100%;
+    margin-top: 22px;
+}
+
+.secure-note {
+    font-size: 10px;
+    color: #999;
+    text-align: center;
+    margin-top: 18px;
+    letter-spacing: 1px;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.empty-cart h2 {
+    font-family: "Oswald", sans-serif;
+    font-size: 28px;
+}
+
+.empty-cart p {
+    color: #777;
+    margin: 12px 0 25px;
+}
+
+/* SUCCESS POPUP */
+
+.success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.85);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.success-overlay.show {
+    display: flex;
+}
+
+.success-box {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    padding: 40px 30px;
+    text-align: center;
+    animation: successAppear 0.35s ease;
+}
+
+@keyframes successAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: 2px solid #278348;
+    color: #278348;
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+    margin: 0 auto 20px;
+}
+
+.success-label {
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.success-box h2 {
+    font-family: "Oswald", sans-serif;
+    font-size: 34px;
+    line-height: 1.15;
+    margin: 15px 0;
+}
+
+.success-box > p:not(.success-label) {
+    font-size: 13px;
+    color: #777;
+}
+
+.success-order {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.success-order span {
+    color: #888;
+}
+
+.close-success {
+    margin-top: 15px;
+    background: none;
+    border: none;
+    text-decoration: underline;
+    cursor: pointer;
+    color: #777;
+}
+
+footer {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 850px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .site-header {
+        padding: 0 5%;
+    }
+
+    .site-header nav {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 500px) {
+    .container {
+        width: 92%;
+        padding-top: 40px;
+    }
+
+    .checkout-card {
+        padding: 20px;
+    }
+
+    .cart-item {
+        grid-template-columns: 95px 1fr;
+        gap: 13px;
+    }
+
+    .cart-item img {
+        width: 95px;
+        height: 120px;
+    }
+
+    .site-header nav a {
+        font-size: 10px;
+    }
+}

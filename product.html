@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover the details of your selected VERSE piece.">
+    <meta name="theme-color" content="#080808">
+
+    <title>Product | VERSE</title>
+
+    <link rel="icon" type="image/png" href="assets/verse-logo.png">
+    <link rel="apple-touch-icon" href="assets/verse-logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="product.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <a class="brand" href="index.html" aria-label="VERSE home">
+            <img src="assets/verse-logo.png" alt="VERSE">
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html">HOME</a>
+            <a href="index.html#shop">SHOP</a>
+            <a href="index.html#story">OUR STORY</a>
+            <a href="index.html#footer">CONTACT</a>
+        </nav>
+
+        <a class="bag-link" href="cart.html">
+            &gt;BAG <span id="bagCount">— 0</span>
+        </a>
+
+    </header>
+
+    <main class="product-page">
+
+        <div class="breadcrumb">
+            <a href="index.html">HOME</a>
+            <span>/</span>
+            <a href="index.html#shop">SHOP</a>
+            <span>/</span>
+            <span id="breadcrumbName">PRODUCT</span>
+        </div>
+
+        <section class="product-layout" aria-label="Product details">
+
+            <!-- PRODUCT GALLERY -->
+
+            <div class="gallery">
+
+                <div class="main-image-wrap">
+
+                    <span class="image-counter" id="imageCounter">
+                        01 / 03
+                    </span>
+
+                    <button
+                        class="gallery-arrow previous"
+                        id="previousImage"
+                        aria-label="Previous image">
+                        ‹
+                    </button>
+
+                    <img
+                        id="mainProductImage"
+                        src="assets/p1.jpg"
+                        alt="VERSE product"
+                    >
+
+                    <button
+                        class="gallery-arrow next"
+                        id="nextImage"
+                        aria-label="Next image">
+                        ›
+                    </button>
+
+                </div>
+
+                <div
+                    class="thumbnail-list"
+                    id="thumbnailList"
+                    aria-label="Product images">
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT INFORMATION -->
+
+            <div class="product-info">
+
+                <p class="eyebrow" id="productCategory">
+                    VERSE / COLLECTION 001
+                </p>
+
+                <h1 id="productName">
+                    VERSE EDITION
+                </h1>
+
+                <div class="price-row">
+
+                    <div class="price-stack">
+
+                        <span class="product-price" id="productPrice">
+                            EGP 749
+                        </span>
+
+                        <span class="old-price" id="oldPrice">
+                            EGP 1100
+                        </span>
+
+                    </div>
+
+                    <span class="availability" id="availability">
+                        IN STOCK
+                    </span>
+
+                </div>
+
+                <div class="info-divider"></div>
+
+                <p class="description-label">DESCRIPTION</p>
+
+                <p
+                    class="product-description"
+                    id="productDescription"
+                    data-p1="A refined everyday essential, combining effortless comfort with a clean and timeless design. Made for those who appreciate simplicity with character."
+                    data-p2="Inspired by the spirit of a hero. A bold expression of confidence and individuality, designed for those who choose to stand out rather than blend in."
+                    data-p3="More than just a statement. A distinctive design inspired by originality, self-expression, and the courage to be different.">
+
+                    A refined everyday essential, combining effortless comfort with a clean and timeless design. Made for those who appreciate simplicity with character.
+
+                </p>
+
+
+                <!-- SIZE -->
+
+                <div class="option-group">
+
+                    <div class="option-heading">
+                        <label>SELECT SIZE</label>
+                        <span>SIZE GUIDE: STANDARD FIT</span>
+                    </div>
+
+                    <div class="size-options" id="sizeOptions">
+
+                        <button type="button" class="size-option unavailable-size" data-size="S" disabled>
+                            S
+                        </button>
+
+                        <button type="button" class="size-option unavailable-size" data-size="M" disabled>
+                            M
+                        </button>
+
+                        <button type="button" class="size-option active" data-size="L">
+                            L
+                        </button>
+
+                        <button type="button" class="size-option" data-size="XL">
+                            XL
+                        </button>
+
+                        <button type="button" class="size-option" data-size="XXL">
+                            XXL
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SLEEVE PRINT CUSTOMIZATION -->
+
+                <div class="option-group" id="sleeveCustomization">
+
+                    <div class="option-heading">
+                        <label>SLEEVE PRINT</label>
+                        <span>CHOOSE YOUR STYLE</span>
+                    </div>
+
+                    <div class="sleeve-options">
+
+                        <button
+                            type="button"
+                            class="sleeve-option active"
+                            data-print="yes"
+                            aria-pressed="true">
+
+                            WITH PRINT
+
+                            <span>EGP 799</span>
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="sleeve-option"
+                            data-print="no"
+                            aria-pressed="false">
+
+                            WITHOUT PRINT
+
+                            <span>EGP 699</span>
+
+                        </button>
+
+                    </div>
+
+                    <p id="sleeveDiscount" class="sleeve-discount">
+                        SAVE EGP 100
+                    </p>
+
+                </div>
+
+
+                <!-- PURCHASE -->
+
+                <div class="purchase-row">
+
+                    <div class="quantity-control" aria-label="Quantity">
+
+                        <button
+                            type="button"
+                            id="decreaseQty"
+                            aria-label="Decrease quantity">
+                            −
+                        </button>
+
+                        <span id="quantity">1</span>
+
+                        <button
+                            type="button"
+                            id="increaseQty"
+                            aria-label="Increase quantity">
+                            +
+                        </button>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="add-to-cart"
+                        id="addToCart">
+
+                        ADD TO BAG <span>↗</span>
+
+                    </button>
+
+                </div>
+
+                <p
+                    class="cart-feedback"
+                    id="cartFeedback"
+                    role="status"
+                    aria-live="polite">
+                </p>
+
+
+                <!-- PRODUCT DETAILS -->
+
+                <div class="details-list">
+
+                   <!-- SIZE GUIDE -->
+
+<details open>
+
+    <summary>
+        SIZE GUIDE <span>+</span>
+    </summary>
+
+    <div class="size-guide-content">
+
+        <p class="size-guide-intro">
+            FIND YOUR PERFECT FIT
+        </p>
+
+        <div class="size-guide-list">
+
+            <div class="size-guide-item">
+                <p><span class="guide-size">L</span> — 60–75 KG</p>
+            </div>
+
+            <div class="size-guide-item">
+                <p><span class="guide-size">XL</span> — 75–90 KG</p>
+            </div>
+
+            <div class="size-guide-item">
+                <p><span class="guide-size">XXL</span> — 90–110 KG</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</details>>
+
+     
+
+
+                    <!-- SHIPPING & DELIVERY -->
+
+                    <details>
+
+                        <summary>
+                            SHIPPING &amp; DELIVERY <span>+</span>
+                        </summary>
+
+                        <p>
+                            Every VERSE order is prepared with care.
+                            Enjoy delivery within <strong>3–5 days</strong>
+                            across Egypt.
+                        </p>
+
+                    </details>
+
+
+<!-- CARE INSTRUCTIONS -->
+
+<details>
+
+    <summary>
+        CARE INSTRUCTIONS <span>+</span>
+    </summary>
+
+    <div class="size-guide-content">
+
+        <p>
+            Keep your VERSE piece looking its best with proper care:
+        </p>
+
+        <p>Wash inside out at 30°C.</p>
+        <p>Use a gentle washing cycle.</p>
+        <p>Avoid bleach and harsh detergents.</p>
+        <p>Do not iron directly over printed areas.</p>
+        <p>Turn inside out before ironing.</p>
+        <p>Air dry for better garment and print care.</p>
+
+    </div>
+
+</details>
+
+
+                <a class="back-link" href="index.html#shop">
+                    ← BACK TO COLLECTION
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- CLOSING SECTION -->
+
+        <section class="closing-note">
+
+            <p class="eyebrow">
+                VERSE — WEAR YOUR UNIVERSE
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+
+        <span>
+            © <span id="year"></span> VERSE. ALL RIGHTS RESERVED.
+        </span>
+
+        <span>
+            MADE WITH PURPOSE IN ALEXANDRIA, EGYPT.
+        </span>
+
+    </footer>
+
+    <script src="product.js"></script>
+
+</body>
+</html>
